@@ -1,0 +1,26 @@
+# Wanyumba — Property Details Test Cases
+
+This document contains manual test cases for the **Property Details** module of the Wanyumba property platform. Coverage includes viewing full details, the image gallery, amenities, contacting the agent, sharing, the location map, and scheduling a viewing — with positive, negative, validation, UI, and security checks.
+
+| TC ID | Module | Priority | Preconditions | Test Steps | Test Data | Expected Result | Status |
+|-------|--------|----------|---------------|------------|-----------|-----------------|--------|
+| WNY-DETAIL-001 | Property Details | High | A valid listing exists | 1. From search results, click a listing. | Any listing | The property details page loads with title, price, location, beds/baths, size, and description. | Pass |
+| WNY-DETAIL-002 | Property Details | High | Listing has multiple photos | 1. Open the image gallery. 2. Navigate next/previous through images. | Listing with 5+ images | Gallery cycles through all images in order; counter/thumbnails update. | Pass |
+| WNY-DETAIL-003 | Property Details | Medium | Listing has photos | 1. Click an image to open the lightbox/full-screen view. 2. Close it. | N/A | Lightbox opens with the enlarged image and closes cleanly returning focus. | Pass |
+| WNY-DETAIL-004 | Property Details | Low | Listing has no images | 1. Open a listing that lacks photos. | Listing without images | A placeholder image is shown gracefully; no broken-image icon. | Pass |
+| WNY-DETAIL-005 | Property Details | High | Listing has amenities | 1. Scroll to the **Amenities** section. | Listing with amenities | Amenities (e.g. parking, security, water) are displayed with clear labels/icons. | Pass |
+| WNY-DETAIL-006 | Property Details | Medium | Listing details available | 1. Verify price, beds, baths, area, and type match the search result card. | N/A | All summary fields are consistent between the result card and the details page. | Pass |
+| WNY-DETAIL-007 | Property Details | High | Agent assigned to listing | 1. Click **Contact Agent**. 2. Fill name, email, phone, message. 3. Submit. | Name: `Test User` / Email: `test@example.com` / Phone: `0712345678` / Msg: `I'm interested` | Inquiry is submitted; a success confirmation is shown. | Pass |
+| WNY-DETAIL-008 | Property Details | High | Contact form open (validation) | 1. Submit the contact form with all fields empty. | (empty) | Required-field validation messages appear; form is not submitted. | Pass |
+| WNY-DETAIL-009 | Property Details | Medium | Contact form open (negative) | 1. Enter an invalid email format. 2. Submit. | Email: `test@@example` | "Enter a valid email" validation is shown; not submitted. | Pass |
+| WNY-DETAIL-010 | Property Details | Medium | Contact form open (validation) | 1. Enter letters in the phone field. 2. Submit. | Phone: `abcdef` | Phone validation rejects non-numeric input. | Pass |
+| WNY-DETAIL-011 | Property Details | Low | Contact form open (BVA — message length) | 1. Enter a message at the maximum allowed length. 2. Submit. | Message: max-length string | Message at the boundary is accepted; content above the limit is blocked/truncated with notice. | Pass |
+| WNY-DETAIL-012 | Property Details | Low | Contact form open (security) | 1. Enter script/HTML in the message field. 2. Submit. | Msg: `<script>alert(1)</script>` | Input is sanitized; no script executes when the inquiry is viewed. | Pass |
+| WNY-DETAIL-013 | Property Details | Medium | Phone reveal feature exists | 1. Click **Show phone number / Call**. | N/A | Agent phone number is revealed or a call/WhatsApp action is triggered correctly. | Pass |
+| WNY-DETAIL-014 | Property Details | Medium | Share feature available | 1. Click **Share**. 2. Copy the link. 3. Open it in a new tab. | N/A | A correct shareable URL is generated; opening it loads the same listing. | Pass |
+| WNY-DETAIL-015 | Property Details | Medium | Social share enabled | 1. Click a social-share option (e.g. WhatsApp/Facebook). | N/A | The correct share dialog opens prefilled with the listing link/title. | Pass |
+| WNY-DETAIL-016 | Property Details | High | Listing has a location | 1. Scroll to the **Map** section. | N/A | An embedded map shows the property location pin in the correct area. | Pass |
+| WNY-DETAIL-017 | Property Details | Medium | Schedule viewing feature exists | 1. Click **Schedule a Viewing**. 2. Select a future date/time. 3. Submit. | Date: future date / Time: `10:00 AM` | The viewing request is submitted with a confirmation message. | Pass |
+| WNY-DETAIL-018 | Property Details | Medium | Schedule viewing (negative) | 1. Attempt to schedule a viewing for a past date. | Date: past date | Past dates are blocked/disabled; a validation message is shown. | Pass |
+| WNY-DETAIL-019 | Property Details | Medium | Favorites available on details page | 1. Click the **Save / Heart** icon on the details page. | N/A | The listing is added to favorites; the icon reflects the saved state. | Pass |
+| WNY-DETAIL-020 | Property Details | Low | Invalid/removed listing URL | 1. Open a details URL for a deleted/invalid listing ID. | URL with bad/expired ID | A graceful "Listing not found / no longer available" page is shown (no crash). | Pass |

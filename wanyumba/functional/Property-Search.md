@@ -1,0 +1,31 @@
+# Wanyumba — Property Search Test Cases
+
+This document contains manual test cases for the **Property Search** module of the Wanyumba property platform. Coverage includes search by location/keyword, price-range filters (BVA), bedrooms, property type, rent/sale toggle, map view, sorting, no-results handling, and pagination — with positive, negative, EP, validation, UI, and security checks.
+
+| TC ID | Module | Priority | Preconditions | Test Steps | Test Data | Expected Result | Status |
+|-------|--------|----------|---------------|------------|-----------|-----------------|--------|
+| WNY-SEARCH-001 | Property Search | High | Listings exist for the search area | 1. Open the Search page. 2. Enter a known city/location. 3. Submit the search. | Location: `Nairobi` | Results matching the location are displayed with key details (title, price, beds, thumbnail). | Pass |
+| WNY-SEARCH-002 | Property Search | High | Listings exist | 1. Enter a keyword in the search field. 2. Submit. | Keyword: `apartment` | Listings whose title/description match the keyword are returned. | Pass |
+| WNY-SEARCH-003 | Property Search | Medium | Search page loaded | 1. Submit a search with no input. | (empty) | All listings (or a default set) are shown, or a prompt to enter criteria is displayed; no error. | Pass |
+| WNY-SEARCH-004 | Property Search | Medium | Search page loaded (negative) | 1. Enter a non-existent / nonsense location. 2. Submit. | Location: `Zzqxylocation` | A friendly "No properties found" empty state is shown with suggestions to adjust criteria. | Pass |
+| WNY-SEARCH-005 | Property Search | Medium | Listings exist (case-insensitive) | 1. Search using mixed/upper case. 2. Submit. | Keyword: `ApArTmEnT` | Search is case-insensitive and returns the same results as lowercase. | Pass |
+| WNY-SEARCH-006 | Property Search | Low | Autosuggest enabled | 1. Begin typing a location name. | Partial: `Nai` | Location suggestions appear in a dropdown; selecting one populates the field. | Pass |
+| WNY-SEARCH-007 | Property Search | High | Rent/Sale toggle available | 1. Set the listing type to **For Rent**. 2. Submit search. | Type: `Rent` | Only rental listings are returned; prices shown per period (e.g. /month). | Pass |
+| WNY-SEARCH-008 | Property Search | High | Rent/Sale toggle available | 1. Set the listing type to **For Sale**. 2. Submit search. | Type: `Sale` | Only sale listings are returned with sale prices. | Pass |
+| WNY-SEARCH-009 | Property Search | High | Listings span a price range | 1. Set min and max price. 2. Apply filter. | Min: `20,000` / Max: `60,000` | Only listings within the inclusive price range are shown. | Pass |
+| WNY-SEARCH-010 | Property Search | High | BVA — price lower boundary | 1. Set min price equal to the cheapest listing's price. 2. Apply. | Min: exact lowest price | The boundary-priced listing is included in results. | Pass |
+| WNY-SEARCH-011 | Property Search | High | BVA — price upper boundary | 1. Set max price equal to the most expensive listing's price. 2. Apply. | Max: exact highest price | The boundary-priced listing is included in results. | Pass |
+| WNY-SEARCH-012 | Property Search | Medium | BVA — just outside range | 1. Set max price to one unit below a known listing price. 2. Apply. | Max: `listing price - 1` | That listing is excluded from results. | Pass |
+| WNY-SEARCH-013 | Property Search | Medium | Price filter (negative) | 1. Set min price greater than max price. 2. Apply. | Min: `90,000` / Max: `30,000` | Validation message "Min price cannot exceed max price" is shown; filter not applied. | Pass |
+| WNY-SEARCH-014 | Property Search | Medium | Price filter (validation) | 1. Enter a non-numeric / negative price. 2. Apply. | Min: `-500` or `abc` | Input is rejected/sanitized; validation message displayed. | Pass |
+| WNY-SEARCH-015 | Property Search | High | Listings with varied bedroom counts | 1. Select a bedroom filter. 2. Apply. | Bedrooms: `3+` | Only listings with the selected number of bedrooms (or more) are shown. | Pass |
+| WNY-SEARCH-016 | Property Search | Medium | EP — bedroom partitions | 1. Apply each bedroom option in turn (Studio, 1, 2, 3+). | Bedrooms: `Studio`,`1`,`2`,`3+` | Each partition returns only matching listings; counts are consistent. | Pass |
+| WNY-SEARCH-017 | Property Search | High | Property types configured | 1. Select a property type. 2. Apply. | Type: `Apartment` | Only listings of the selected property type are returned. | Pass |
+| WNY-SEARCH-018 | Property Search | Medium | Multiple filters available | 1. Combine location + type + price + bedrooms. 2. Apply. | Nairobi / Apartment / 20k–60k / 2 beds | Results satisfy ALL applied filters simultaneously. | Pass |
+| WNY-SEARCH-019 | Property Search | Medium | Filters applied | 1. Apply several filters. 2. Click **Clear / Reset filters**. | N/A | All filters reset to default; full result set is restored. | Pass |
+| WNY-SEARCH-020 | Property Search | Medium | Results returned | 1. Open the **Sort** dropdown. 2. Select **Price: Low to High**. | Sort: `Price asc` | Listings are reordered ascending by price. | Pass |
+| WNY-SEARCH-021 | Property Search | Medium | Results returned | 1. Select **Price: High to Low**. 2. Then select **Newest first**. | Sort: `Price desc`, `Newest` | Listings reorder correctly for each sort option. | Pass |
+| WNY-SEARCH-022 | Property Search | High | Results exceed one page | 1. Scroll to pagination. 2. Navigate to page 2, then last page. | Pagination controls | Correct next/previous/last pages load; no duplicate or missing listings across pages. | Pass |
+| WNY-SEARCH-023 | Property Search | Medium | Map view available | 1. Switch to **Map view**. 2. Pan/zoom the map. | N/A | Listings render as map pins; clicking a pin shows a preview card; results stay in sync with the list. | Pass |
+| WNY-SEARCH-024 | Property Search | Low | Search supports special characters (security) | 1. Enter script/HTML in the search box. 2. Submit. | Keyword: `<img src=x onerror=alert(1)>` | Input is sanitized/escaped; no script executes; safe empty/normal result is shown. | Pass |
+| WNY-SEARCH-025 | Property Search | Low | Search performed (UI/state) | 1. Apply filters and run a search. 2. Open a listing. 3. Use browser **Back**. | N/A | Previously applied filters and result position are preserved on return. | Pass |
